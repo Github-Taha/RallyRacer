@@ -1,0 +1,10 @@
+import * as CANNON from 'cannon-es';
+const groundBody = new CANNON.Body({ type: CANNON.Body.STATIC, shape: new CANNON.Plane() });
+console.log('after creation q =', groundBody.quaternion.toString());
+groundBody.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
+console.log('after setFromEuler q =', groundBody.quaternion.toString());
+groundBody.position.set(0, -1.5147, 0);
+groundBody.updateAABB();
+console.log('lower', groundBody.aabb.lowerBound.toString());
+console.log('upper', groundBody.aabb.upperBound.toString());
+process.exit(0);

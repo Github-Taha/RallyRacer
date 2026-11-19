@@ -1,0 +1,20 @@
+import * as CANNON from 'cannon-es';
+const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.82, 0) });
+world.broadphase = new CANNON.SAPBroadphase(world);
+const groundBody = new CANNON.Body({ type: CANNON.Body.STATIC, shape: new CANNON.Plane() });
+groundBody.quaternion.setFromEuler(-Math.PI / 2, 0, 0);
+groundBody.position.set(0, -1.5147, 0);
+world.addBody(groundBody);
+world.step(1/60, 1/60, 1);
+const src = new CANNON.Vec3(), dst = new CANNON.Vec3();
+const test = (sx, sy, sz, dx, dy, dz) => {
+  src.set(sx, sy, sz); dst.set(dx, dy, dz);
+  const r = new CANNON.RaycastResult();
+  world.rayTest(src, dst, r);
+  console.log(`from(${sx},${sy},${sz}) to(${dx},${dy},${dz}) ->`, 'body=' + (r.body ? r.body.id : 'none'), 'dist=' + (r.distance ?? -1));
+};
+for (const x of [0, 50, 92.67, 100, 150]) test(x, 5, 0, x, -2, 0);
+for (const z of [0, 1, 2, 2.5, 2.8, 2.85, 2.9, 3]) test(92.67, 5, z, 92.67, -2, z);
+test(92.67, 5, 10, 92.67, -2, 10);
+test(92.67, 5, -10, 92.67, -2, -10);
+process.exit(0);

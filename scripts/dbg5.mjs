@@ -1,0 +1,10 @@
+import * as THREE from 'three';
+import { createVehicle } from '../src/vehicle.js';
+const stubCar = new THREE.Object3D();
+stubCar.position.set(92.67, -2.17, -91.07);
+stubCar.rotation.y = Math.PI;
+stubCar.updateMatrixWorld(true);
+const vc = createVehicle({ car: stubCar, placement: { x: 92.67, y: -1.5147, z: -91.07 } });
+console.log('body quat', vc.chassisBody.quaternion.toString());
+console.log('car quat', stubCar.quaternion.toString());
+process.exit(0);
